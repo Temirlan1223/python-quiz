@@ -266,3 +266,164 @@ pre.code {
 :root[data-anim="off"] *, :root[data-anim="off"] *::before, :root[data-anim="off"] *::after {
   animation: none !important; transition: none !important;
 }
+
+
+/* ======================================================================
+   Responsive layout — mobile, tablet and small laptop improvements
+   Kept separate from the original rules so the quiz logic remains intact.
+   ====================================================================== */
+:root {
+  color-scheme: light;
+  scroll-padding-top: 76px;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+html { width: 100%; min-width: 320px; overflow-x: clip; }
+body { width: 100%; min-width: 320px; overflow-x: clip; }
+button, input, select, textarea { font: inherit; }
+button { touch-action: manipulation; }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  outline-offset: 2px;
+}
+main { max-width: 900px; padding: clamp(14px, 2.5vw, 24px); }
+.card { min-width: 0; }
+
+/* Tablet */
+@media (max-width: 760px) {
+  .topbar {
+    gap: 8px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .topbar h1 { font-size: 1.02rem; }
+  .icon-btn { width: 44px; height: 44px; flex: none; }
+  .settings-pop {
+    right: max(12px, env(safe-area-inset-right));
+    width: min(320px, calc(100vw - 24px));
+  }
+  main { padding: 14px; }
+  .overview { align-items: stretch; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .stat { min-width: 0; padding: 10px; border-radius: 10px; background: var(--bg); }
+  .stat b { font-size: clamp(1.05rem, 3vw, 1.3rem); overflow-wrap: anywhere; }
+  .stat span { display: block; line-height: 1.25; }
+  .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .block-card { padding: 15px; }
+  .block-card .row { align-items: stretch; }
+  .block-card .row .btn { min-height: 44px; }
+  .quiz-head { align-items: flex-start; }
+  .quiz-head .score { margin-left: auto; text-align: right; }
+  .q-card { padding: 16px; }
+  .q-top { gap: 8px; }
+  .q-text { min-width: 0; }
+  .hint-btn { width: 44px; height: 44px; }
+  .nav { gap: 8px; }
+  .nav .btn { min-height: 48px; }
+  .qgrid { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); }
+  .footer { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  html { scroll-padding-top: 66px; }
+  .topbar { min-height: 58px; padding-top: max(7px, env(safe-area-inset-top)); padding-bottom: 7px; }
+  .topbar h1 { font-size: .98rem; }
+  main { padding: 12px; }
+  .card { padding: 14px; border-radius: 13px; }
+  .overview { gap: 12px; margin-bottom: 12px; }
+  .overview h2 { font-size: 1.12rem; line-height: 1.3; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .stat { padding: 9px 10px; }
+  .stat b { font-size: 1.2rem; }
+  .blocks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .block-card { gap: 9px; padding: 14px; }
+  .block-card h3 { font-size: 1rem; }
+  .block-card .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .block-card .row .btn.primary { min-width: 0; }
+  .global-actions { margin-top: 14px; }
+  .global-actions .btn { width: 100%; min-height: 46px; }
+
+  .quiz-head { gap: 4px 10px; margin-bottom: 8px; }
+  .quiz-head .counter { font-size: .92rem; }
+  .quiz-head .score { width: 100%; margin-left: 0; text-align: left; font-size: .82rem; }
+  .quiz-progress { margin-bottom: 10px; }
+  .q-card { padding: 13px; }
+  .q-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+  .q-num { padding: 4px 8px; font-size: .82rem; }
+  .q-text { font-size: 1rem; line-height: 1.45; }
+  .hint-btn { width: 42px; height: 42px; }
+  pre.code {
+    max-width: 100%; margin-top: 12px; padding: 11px;
+    font-size: .82rem; line-height: 1.5; border-radius: 9px;
+    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  }
+  .options { gap: 8px; margin-top: 13px; }
+  .option { gap: 9px; min-height: 54px; padding: 11px 10px; border-radius: 11px; }
+  .option .letter { width: 28px; height: 28px; }
+  .option .otext { min-width: 0; font-size: .94rem; line-height: 1.42; overflow-wrap: anywhere; }
+  .option.mono .otext { font-size: .88rem; }
+  .feedback { font-size: .95rem; }
+  .explain { padding: 12px; margin-top: 12px; }
+  .explain p { overflow-wrap: anywhere; }
+  .explain .ru { font-size: .88rem; }
+
+  .nav {
+    position: sticky;
+    bottom: var(--pq-h, 0px);
+    z-index: 8;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin: 12px -12px 0;
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  }
+  .nav .btn { min-width: 0; min-height: 48px; padding: 10px 8px; }
+  .grid-toggle { margin-top: 12px; }
+  .grid-toggle summary { min-height: 42px; display: flex; align-items: center; }
+  .qgrid { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+  .qgrid button { min-height: 40px; height: auto; }
+  .result .big { font-size: 2.5rem; }
+  .result .progress-label { flex-wrap: wrap; gap: 5px 12px; justify-content: center; }
+  .result .actions .btn { min-height: 46px; }
+  .wrong-list li { line-height: 1.45; overflow-wrap: anywhere; }
+  .footer { font-size: .74rem; padding: 12px 14px max(18px, env(safe-area-inset-bottom)); }
+  .toast { width: calc(100vw - 28px); max-width: 420px; bottom: calc(var(--pq-h, 0px) + 12px); text-align: center; }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .topbar { gap: 6px; padding-left: 8px; padding-right: 8px; }
+  .topbar h1 { font-size: .9rem; }
+  .icon-btn { width: 40px; height: 40px; }
+  main { padding: 9px; }
+  .card { padding: 12px; }
+  .q-card { padding: 11px; }
+  .q-text { font-size: .96rem; }
+  .option { padding: 10px 8px; }
+  .option .otext { font-size: .9rem; }
+  .nav { margin-left: -9px; margin-right: -9px; padding-left: 9px; padding-right: 9px; }
+  .nav .btn { font-size: .9rem; }
+  .stats { gap: 6px; }
+}
+
+/* Short landscape screens: keep controls reachable without wasting height. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar { min-height: 48px; }
+  .topbar .icon-btn { width: 38px; height: 38px; }
+  main { padding-top: 10px; padding-bottom: 10px; }
+  .pq-panel { max-height: calc(100dvh - 12px); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .block-card:hover, .option:hover:not(:disabled) { transform: none; }
+  .btn, .option, .qgrid button, .pq-btn, .pq-mini { -webkit-user-select: none; user-select: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

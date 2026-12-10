@@ -202,3 +202,75 @@ input[type=range] { accent-color: var(--accent); }
 :root[data-anim="off"] #pq-player *, :root[data-anim="off"] #pq-player { animation: none !important; transition: none !important; }
 :root[data-anim="off"] #pq-player.playing .pq-eq i { height: 12px; }
 :root[data-anim="off"] #pq-player.playing .pq-viz i { height: 18px; }
+
+
+/* Mobile player sizing and safe-area handling */
+body.pq-on { --pq-h: calc(66px + env(safe-area-inset-bottom)); }
+body.pq-on.pq-collapsed { --pq-h: 0px; }
+.pq-bar {
+  height: var(--pq-h, 66px);
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+}
+.pq-panel { min-width: 0; }
+.pq-panel-body { min-width: 0; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+.pq-panel-body input, .pq-panel-body select { max-width: 100%; }
+.pq-panel-body button, .pq-panel-head button { touch-action: manipulation; }
+
+@media (max-width: 600px) {
+  .pq-bar {
+    left: 0; right: 0;
+    padding-left: max(7px, env(safe-area-inset-left));
+    padding-right: max(7px, env(safe-area-inset-right));
+    gap: 4px;
+  }
+  .pq-cover-btn { width: 42px; height: 42px; }
+  .pq-title { font-size: .82rem; }
+  .pq-artist { font-size: .72rem; }
+  .pq-btn { width: 38px; height: 38px; }
+  .pq-play { width: 42px; height: 42px; }
+  .pq-panel {
+    left: max(7px, env(safe-area-inset-left));
+    right: max(7px, env(safe-area-inset-right));
+    bottom: var(--pq-h, 66px);
+    width: auto;
+    max-height: calc(100dvh - var(--pq-h, 66px) - 12px);
+    border-radius: 18px 18px 0 0;
+  }
+  body.pq-collapsed .pq-panel { bottom: 0; }
+  .pq-panel-head { padding: 8px 7px 0 9px; align-items: center; }
+  .pq-tabs { gap: 5px; padding-bottom: 8px; }
+  .pq-tabs button { min-height: 38px; padding: 7px 10px; }
+  .pq-panel-body { padding: 10px; }
+  .pq-art { width: min(42vw, 150px); height: min(42vw, 150px); border-radius: 18px; }
+  .pq-search, .pq-ytform { gap: 7px; }
+  .pq-search input, .pq-ytform input { min-width: 0; font-size: 16px; }
+  .pq-search .btn { min-height: 42px; padding: 8px 12px; }
+  .pq-src { gap: 5px; }
+  .pq-src button { min-height: 38px; padding: 7px 9px; }
+  .pq-list-head { align-items: flex-start; flex-wrap: wrap; }
+  .pq-list-head > span { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pq-list-head .btn { min-height: 36px; }
+  .pq-track { gap: 3px; }
+  .pq-track-main { gap: 8px; min-width: 0; }
+  .pq-track-main img, .pq-noimg { width: 42px; height: 42px; }
+  .pq-tbtns { gap: 0; }
+  .pq-mini { width: 34px; height: 36px; }
+  .pq-vol { gap: 4px; }
+  .pq-vol input { min-width: 70px; width: 34vw; }
+  .pq-hint { line-height: 1.4; }
+}
+
+@media (max-width: 380px) {
+  .pq-bar { gap: 3px; }
+  .pq-cover-btn { width: 38px; height: 38px; }
+  .pq-bar [data-act="prev"], .pq-bar [data-act="next"] { display: none; }
+  .pq-bar .pq-btn { width: 36px; height: 36px; }
+  .pq-bar .pq-play { width: 40px; height: 40px; }
+  .pq-meta { min-width: 0; }
+  .pq-title { font-size: .78rem; }
+  .pq-artist { font-size: .68rem; }
+  .pq-panel-body { padding: 8px; }
+  .pq-panel-head .pq-btn { width: 34px; height: 34px; }
+  .pq-q { font-size: 16px !important; }
+}
